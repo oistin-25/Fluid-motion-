@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fluid Motion | Interactive Playground</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="canvas-container">
+        <!-- SVG Filter for the metaball liquid effect -->
+        <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="0" height="0">
+            <defs>
+                <filter id="liquid">
+                    <feGaussianBlur in="SourceGraphic" stdDeviation="15" result="blur" />
+                    <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 25 -9" result="liquid" />
+                    <feBlend in="SourceGraphic" in2="liquid" />
+                </filter>
+            </defs>
+        </svg>
+        <canvas id="canvas"></canvas>
+    </div>
+
+    <div class="ui-container">
+        <header>
+            <h1>Fluid Motion</h1>
+            <p>Interactive Playground</p>
+        </header>
+
+        <div class="controls">
+            <div class="control-group">
+                <h3>Presets</h3>
+                <div class="button-group">
+                    <button class="mode-btn active" data-mode="water">Water</button>
+                    <button class="mode-btn" data-mode="lava">Lava</button>
+                    <button class="mode-btn" data-mode="galaxy">Galaxy</button>
+                    <button class="mode-btn" data-mode="smoke">Smoke</button>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <h3>Actions</h3>
+                <button id="screenshot-btn" class="action-btn">
+                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none">
+                        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                        <circle cx="12" cy="13" r="4"></circle>
+                    </svg>
+                    Capture Frame
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
